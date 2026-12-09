@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145635-3379-LiTsaiWangWongCStarTriangleEqualityPreservers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A\\) and \\(B\\) be arbitrary complex \\(C^*\\)-algebras and \\(T:A\\to B\\) a complex-linear bijection. A pair attains triangle equality (is a TEA pair) if the norm of its sum equals the sum of its norms. Suppose \\(T\\) preserves TEA pairs in both directions, so for every \\(a,b\\in A\\),\n\\[\n\\|a+b\\|=\\|a\\|+\\|b\\|\n\\quad\\Longleftrightarrow\\quad\n\\|T(a)+T(b)\\|=\\|T(a)\\|+\\|T(b)\\|.\n\\]\nMust there exist a nonzero scalar \\(\\gamma\\in\\mathbb C\\) and a surjective complex-linear isometry \\(U:A\\to B\\) such that \\(T(a)=\\gamma U(a)\\) for every \\(a\\in A\\)?",
+          "title": "Triangle equality preservers on complex C*-algebras (Li–Tsai–Wang–Wong, Problem 1.1)",
+          "value": "The question asks whether the pairs attaining equality in the triangle inequality determine the C*-algebra norm up to a single global factor under a complex-linear bijection."
+        },
+        "zh": {
+          "statement": "设 \\(A\\) 和 \\(B\\) 是任意复 \\(C^*\\)-代数，\\(T:A\\to B\\) 是复线性双射。若两个元素之和的范数等于各自范数之和，则称这对元素为三角等式对（TEA 对）。假设 \\(T\\) 双向保持 TEA 对，即对任意 \\(a,b\\in A\\)，\n\\[\n\\|a+b\\|=\\|a\\|+\\|b\\|\n\\quad\\Longleftrightarrow\\quad\n\\|T(a)+T(b)\\|=\\|T(a)\\|+\\|T(b)\\|.\n\\]\n是否必存在非零标量 \\(\\gamma\\in\\mathbb C\\) 和满射复线性等距映射 \\(U:A\\to B\\)，使得对所有 \\(a\\in A\\) 都有 \\(T(a)=\\gamma U(a)\\)？",
+          "title": "复 C*-代数上的三角等式保持映射（Li–Tsai–Wang–Wong，问题 1.1 第二问）",
+          "value": "本题考察在复线性双射下，达到三角不等式等号的元素对能否将 C*-代数范数确定到一个全局比例因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chi-Kwong Li",
+          "Ming-Cheng Tsai",
+          "Ya-Shu Wang",
+          "Ngai-Ching Wong"
+        ],
+        "locator": "§1, Problem 1.1, second question (printed and PDF p. 4), “Does the same conclusion hold for arbitrary complex C*-algebras if TEA pairs are preserved in both directions?”",
+        "path": "README.md",
+        "prior_credit": "Li, Tsai, Wang and Wong establish the conclusion for classes including C(X) and C(Y) with at least three points in each spectrum (Theorem 2.3) and bijections on finite-dimensional complex C*-algebras outside two exceptions (Theorem 3.1). Their Lemma 2.1 and Proposition 3.3 cover the TEA cases of those two exceptions. The TrureTuring contributors prove the full second question in CStarTriangleEqualityPreservers.result at the fixed revision.",
+        "revision": "e715119c2c966fae0b0d9ce7a762c647c5886942",
+        "sha256": "03d999826c49fb41221014a0872cf846aa7b04b39dfd9a51f86972769fb628ca"
+      },
+      "state": "preparing",
+      "target_digest": "35a29b1f7c4d0cb252acd401cf316001e6c89a231d9dd304a63e5e3490d680a0"
+    }
+  }
 }
