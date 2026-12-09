@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders cover unital, nonunital and zero algebras. A bijection with a zero algebra forces the other carrier to be a singleton.",
+      "clause": "complex-cstar-algebras",
+      "conclusion": "The isometric equivalence in the conclusion connects these same two carriers, which can be distinct complex C*-algebras.",
+      "definitions": "NonUnitalCStarAlgebra supplies the complex C*-algebra structure and its norm, with no chosen multiplicative identity required.",
+      "dependencies": "The algebra and norm classes come from the frozen Mathlib import. The target proposition is independent of the separate TrureTuring proof citation.",
+      "hypotheses": "Both carriers have complex C*-algebra structures. The premises impose no dimension, commutativity, or identity condition.",
+      "nonvacuity": "The identity on the nonzero complex C*-algebra ℂ instantiates both binders and satisfies the bijection and preservation hypotheses.",
+      "quantifiers": "The universal binders independently range over the source and target types in the target universe and over a complex C*-algebra structure on each.",
+      "scope_and_credit": "The arbitrary complex C*-algebra scope follows from Li, Tsai, Wang and Wong, §1, Problem 1.1, second question on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique map between two zero algebras is bijective. A bijection is impossible when only one algebra has a nonzero element.",
+      "clause": "complex-linear-bijection",
+      "conclusion": "The consequent represents this same map T as one scalar times a surjective complex-linear isometry on every input.",
+      "definitions": "A →ₗ[ℂ] B is the type of maps preserving addition and complex scalar multiplication. Function.Bijective supplies injectivity and surjectivity.",
+      "dependencies": "Mathlib provides LinearMap and Function.Bijective. Additivity gives T(a + b) = T(a) + T(b) whenever the image pair is considered.",
+      "hypotheses": "The map must be complex-linear and bijective. The paper and target allow maps given without a separate continuity or boundedness assumption.",
+      "nonvacuity": "Multiplication by 2 on ℂ is a complex-linear bijection which preserves TEA in both directions by norm homogeneity.",
+      "quantifiers": "For each pair of structured types, T ranges over the algebraic complex-linear maps from A to B. Bijectivity is a premise of the implication.",
+      "scope_and_credit": "Problem 1.1 introduces a linear bijection T : A → B in the first sentence and carries that map setup into the second sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is permitted in either slot. The pair (a, 0) attains triangle equality by the additive and norm laws for zero.",
+      "clause": "triangle-equality-definition",
+      "conclusion": "The norm-scale conclusion is conditional on the equivalence of the TEA tests on the original pair and the corresponding image pair.",
+      "definitions": "Each side is literally the equality of the norm of the sum and the sum of the norms. This is the p. 1 definition with phase fixed to λ = 1.",
+      "dependencies": "The frozen target expands the definition using Mathlib norms and addition. The cited upstream definition is supplied by the TEAPair predicate described in the archive.",
+      "hypotheses": "The TEA test depends on the algebra norm and addition and applies to zero, nonzero, dependent and independent pairs.",
+      "nonvacuity": "In ℂ the pair (1, 1) attains triangle equality and (1, −1) fails it, so the relation distinguishes pairs in a one-dimensional example.",
+      "quantifiers": "The relation is evaluated for every pair in A on the left and for its image pair in B on the right.",
+      "scope_and_credit": "The authors define TEA on p. 1 by specializing norm parallelism to the fixed phase λ = 1. That definition supplies the second question on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For pairs involving zero both equalities hold because T sends zero to zero. For a general pair either equality can fail.",
+      "clause": "both-directions",
+      "conclusion": "One global scale and an isometric equivalence must exist for every T satisfying both the biconditional and the bijectivity premise.",
+      "definitions": "The left-to-right implication is TEA preservation by T. The right-to-left implication is preservation by the inverse of the bijection.",
+      "dependencies": "The interpretation of reverse preservation as a property of the inverse uses the assumed bijection. Lean expresses both directions with Iff.",
+      "hypotheses": "The full biconditional is a premise of the outer implication alongside bijectivity. Both equations use the actual C*-algebra norms.",
+      "nonvacuity": "The identity on ℂ satisfies the entire equivalence for every pair, including pairs for which both sides are false.",
+      "quantifiers": "The equivalence is inside the universal quantification over a and b. Surjectivity of T means every pair in B occurs as an image pair.",
+      "scope_and_credit": "Both directions are explicit in Problem 1.1, second question. The TrureTuring public claim retains both directions and uses a stronger intermediate result in its proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two zero algebras, the unique linear isometry and scalar 1 suffice. When B is nonzero, surjectivity of T excludes scalar zero.",
+      "clause": "scalar-times-surjective-linear-isometry",
+      "conclusion": "The existential clause states the affirmative answer to the second question, with the pointwise equality T a = γ • U a.",
+      "definitions": "A ≃ₗᵢ[ℂ] B supplies a bijective complex-linear isometry, and γ • U a is scalar multiplication in the codomain.",
+      "dependencies": "Mathlib LinearIsometryEquiv captures a surjective linear isometry because a linear isometry is already injective. The representation uses scalar multiplication.",
+      "hypotheses": "The antecedent requires a bijective complex-linear map and bidirectional TEA preservation. The scalar nonzero condition belongs to the consequent.",
+      "nonvacuity": "For T given by multiplication by 2 on ℂ, γ = 2 and U the identity witness the stated conclusion with nonzero scale.",
+      "quantifiers": "For each T under the two premises, one scalar γ and one equivalence U must work simultaneously for all inputs a.",
+      "scope_and_credit": "The phrase “the same conclusion” on p. 4 refers to a scalar multiple of an isometry. The TrureTuring contributors supply the formal proof of the full TEA claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "929c0eff8406363389bc259ece254ba2559d4461c7c5c82856dcb098ee737e77",
+  "repository": "lean4human/L4H-20261209-145635-3379-LiTsaiWangWongCStarTriangleEqualityPreservers",
+  "reviewer_operation": "site-review-koTC5VqdKv-J54B1eX6AeoAGngHzqsrp46EHxjkw6qY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README expands the p. 1 definition of TEA and the affirmative content of Problem 1.1, second question on p. 4. The preceding question supplies the linear-bijection setup and the meaning of “the same conclusion.” The five clauses cover two arbitrary complex C*-algebras, the algebraic linear bijection, the two literal norm equalities, the universal biconditional, and the scalar-isometry conclusion on every input. The first question is a separate classification about phase-adjusted norm parallelism. The general TEA question is posed in the preprint, which gives results for specified classes.",
+  "source_digest": "03d999826c49fb41221014a0872cf846aa7b04b39dfd9a51f86972769fb628ca",
+  "target_id": "proposition"
+}
